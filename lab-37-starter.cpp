@@ -12,6 +12,7 @@ int gen_hash_index(string);
 void print(const map<int, list<string>>&);
 bool search_code(const map<int, list<string>>&, string);
 void add_code(map<int, list<string>>&, string);
+void remove_code(map<int, list<string>>&, string);
 
 int main() {
     string s;
@@ -164,6 +165,23 @@ void add_code(map<int, list<string>>& t, string c)
     t[i].push_back(c);
 }
 
+void remove_code(map<int, list<string>>& t, string c)
+{
+    // remove_code() remove a code
+    // arguments: the hash table, and the code to remove
+    // returns: none
+
+    if (condition)
+    {
+        /* code */
+    }
+    
+
+    // find the index where it's stored
+    int i = gen_hash_index(c);
+    // remove the code
+    t[i].remove(c);
+}
 
 
 
