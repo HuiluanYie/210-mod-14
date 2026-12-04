@@ -1,5 +1,6 @@
 // COMSC-210 | Lab 37 | Huiluan Yie
 #include <iostream>
+#include <fstream>
 using namespace std;
 
 // Function prototype
@@ -9,6 +10,23 @@ int main() {
     string test = "536B9DFC93AF";
     // 53 + 51 + 54 + 66 + 57 + 68 + 70 + 67 + 57 + 51 + 65 + 70 = 729
     cout << sum_ascii(test);
+
+    // file input
+    ifstream fin("lab-37-data.txt");
+
+    if (!fin)
+    {
+        cout << "Failed to open file.\n";
+        return -1;
+    }
+
+    while (condition)
+    {
+        /* code */
+    }
+    
+    
+
 
     return 0;
 }
