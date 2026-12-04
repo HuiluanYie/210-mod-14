@@ -95,8 +95,10 @@ int gen_hash_index(string s) {
 
 void print(const map<int, list<string>>& t)
 {
+    // print() output the first 100 map entries
+    // arguments: the hash table
+    // returns: none
     int c = 0;
-    // output the first 100 map entries
     for (auto entry: t) {
         if (c >= C) {
             break;
