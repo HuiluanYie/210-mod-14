@@ -10,7 +10,7 @@ const int C = 100;
 // Function prototype
 int gen_hash_index(string);
 void print(const map<int, list<string>>&);
-void search_key(const map<int, list<string>>&, int);
+void search_code(const map<int, list<string>>&, string);
 
 int main() {
     string s;
@@ -54,9 +54,9 @@ int main() {
             break;
 
         case 2:
-            cout << "Enter the hash index to search for: ";
-            cin >> i;
-            search_key(hash_table, i);
+            cout << "Enter the code to search for: ";
+            cin >> s;
+            search_code(hash_table, s);
             break;
 
         case 3:
@@ -118,17 +118,24 @@ void print(const map<int, list<string>>& t)
     }
 }
 
-void search_key(const map<int, list<string>>& t, int k)
+bool search_code(const map<int, list<string>>& t, string c)
 {
-    // search_key() search for a key and output the number of codes associated
-    // arguments: the hash table, and the key to search for
-    // returns: none
+    // search_code() search for a code
+    // arguments: the hash table, and the code to search for
+    // returns: whether the code is found
+
+    // find the index where it's stored
+    int i = gen_hash_index(c);
     for (auto entry: t) {
-        if (entry.first == k) {
-            cout << "Hash index " << k << " found";
-            cout << " with " << entry.second.size() << " codes.\n";
-            return;
+        if (entry.first == i) {
+            for (string s : entry.second)
+            {
+                if (s == c)
+                {
+                    return true;
+                }
+            }
         }
     }
-    cout << "Hash index " << k << " not found.\n";
+    return false;
 }
