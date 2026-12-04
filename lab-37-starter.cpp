@@ -14,6 +14,7 @@ int main() {
     string s;
     int i;
     int c = 0;
+    int choice;
 
     map < int, list < string >> hash_table;
 
@@ -31,21 +32,65 @@ int main() {
     }
     fin.close();
 
-    // output the first 100 map entries
-    for (auto entry: hash_table) {
-        if (c >= C) {
-            break;
+    // menu
+    cout << "\n========== HASH TABLE MENU ==========\n";
+    cout << "1. Print the first 100 entries\n";
+    cout << "2. Search for a key\n";
+    cout << "3. Add a key\n";
+    cout << "4. Remove a key\n";
+    cout << "5. Modify a key\n";
+    cout << "6. Exit\n";
+    cout << "Choice --> ";
+    cin >> choice;
+
+    switch (choice)
+    {
+    case 1:
+        // output the first 100 map entries
+        for (auto entry: hash_table) {
+            if (c >= C) {
+                break;
+            }
+
+            cout << entry.first << endl;
+
+            for (string code: entry.second) {
+                cout << "\t" << code;
+            }
+            cout << endl;
+
+            c++;
         }
+        break;
 
-        cout << entry.first << endl;
+    case 2:
+        /* code */
+        break;
 
-        for (string code: entry.second) {
-            cout << "\t" << code;
-        }
-        cout << endl;
+    case 3:
+        /* code */
+        break;
 
-        c++;
+    case 4:
+        /* code */
+        break;
+
+    case 5:
+        /* code */
+        break;
+
+    case 6:
+        /* code */
+        break;
+    
+    default:
+        break;
     }
+
+
+
+
+
 
     return 0;
 }
