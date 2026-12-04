@@ -83,7 +83,12 @@ int main() {
             break;
 
         case 5:
-            /* code */
+            cout << "Enter the code to modify: ";
+            cin >> s;
+            remove_code(hash_table, s);
+            cout << "Enter the code it change to: ";
+            cin >> s;
+            add_code(hash_table, s);
             break;
 
         case 6:
@@ -188,6 +193,3 @@ void remove_code(map<int, list<string>>& t, string c)
         t.erase(i);
     }
 }
-
-
-
