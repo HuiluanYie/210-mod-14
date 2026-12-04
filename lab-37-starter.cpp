@@ -13,6 +13,7 @@ int gen_hash_index(string);
 int main() {
     string s;
     int i;
+    int c = 0;
 
     map<int, list<string>> hash_table;
 
@@ -35,14 +36,21 @@ int main() {
     // output the first 100 map entries
     for (auto entry : hash_table)
     {
-        cout << entry.first;
-
-        for (string )
+        if (c >= C)
         {
-            cout
+            break;
         }
+        
+        cout << entry.first << endl;
+
+        for (string code : entry.second)
+        {
+            cout << "\t" << code;
+        }
+        cout << endl;
+
+        c++;
     }
-    
     
     return 0;
 }
