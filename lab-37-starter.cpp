@@ -77,7 +77,9 @@ int main() {
             break;
 
         case 4:
-            /* code */
+            cout << "Enter the code to remove: ";
+            cin >> s;
+            remove_code(hash_table, s);
             break;
 
         case 5:
@@ -171,16 +173,20 @@ void remove_code(map<int, list<string>>& t, string c)
     // arguments: the hash table, and the code to remove
     // returns: none
 
-    if (condition)
+    if (!search_code(t, c))
     {
-        /* code */
+        cout << c << " not in table.\n";
+        return;
     }
-    
 
     // find the index where it's stored
     int i = gen_hash_index(c);
     // remove the code
     t[i].remove(c);
+    if (t[i].empty())
+    {
+        t.erase(i);
+    }
 }
 
 
