@@ -72,7 +72,6 @@ int main() {
         case 3:
             cout << "Enter the code to add: ";
             cin >> s;
-            
             add_code(hash_table, s);
             break;
 
@@ -153,9 +152,21 @@ bool search_code(const map<int, list<string>>& t, string c)
     return false;
 }
 
-void add_code(const map<int, list<string>>&, string)
+void add_code(const map<int, list<string>>& t, string c)
 {
+    // add_code() add a code
+    // arguments: the hash table, and the code to add
+    // returns: none
 
+    // find the index where to stored
+    int i = gen_hash_index(c);
+    // store the code
+    for (auto entry: t)
+    {
+        if (entry.first == i) {
+            entry.second.push_back(c);
+        }
+    }
 }
 
 
