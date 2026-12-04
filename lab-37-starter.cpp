@@ -9,15 +9,15 @@ const int C = 100;
 
 // Function prototype
 int gen_hash_index(string);
-void print(const map<int, list<string>>&);
-bool search_code(const map<int, list<string>>&, string);
-void add_code(map<int, list<string>>&, string);
-void remove_code(map<int, list<string>>&, string);
+void print(const map < int, list < string >> & );
+bool search_code(const map < int, list < string >> & , string);
+void add_code(map < int, list < string >> & , string);
+void remove_code(map < int, list < string >> & , string);
 
 int main() {
     string s;
     int i;
-    
+
     int choice;
 
     map < int, list < string >> hash_table;
@@ -36,8 +36,7 @@ int main() {
     }
     fin.close();
 
-    do
-    {
+    do {
         // menu
         cout << "\n========== HASH TABLE MENU ==========\n";
         cout << "1. Print the first 100 entries\n";
@@ -49,8 +48,7 @@ int main() {
         cout << "Choice --> ";
         cin >> choice;
 
-        switch (choice)
-        {
+        switch (choice) {
         case 1:
             print(hash_table);
             break;
@@ -59,15 +57,12 @@ int main() {
             cout << "Enter the code to search for: ";
             cin >> s;
 
-            if (search_code(hash_table, s))
-            {
+            if (search_code(hash_table, s)) {
                 cout << s << " was found.\n";
-            }
-            else 
-            {
+            } else {
                 cout << s << " not found.\n";
             }
-            
+
             break;
 
         case 3:
@@ -94,13 +89,13 @@ int main() {
         case 6:
             cout << "Exiting program.";
             break;
-        
+
         default:
             cout << "Invalid choice.";
             break;
         }
     } while (choice != 6);
-    
+
     return 0;
 }
 
@@ -117,8 +112,7 @@ int gen_hash_index(string s) {
     return sum;
 }
 
-void print(const map<int, list<string>>& t)
-{
+void print(const map < int, list < string >> & t) {
     // print() output the first 100 map entries
     // arguments: the hash table
     // returns: none
@@ -139,8 +133,7 @@ void print(const map<int, list<string>>& t)
     }
 }
 
-bool search_code(const map<int, list<string>>& t, string c)
-{
+bool search_code(const map < int, list < string >> & t, string c) {
     // search_code() search for a code
     // arguments: the hash table, and the code to search for
     // returns: whether the code is found
@@ -149,10 +142,8 @@ bool search_code(const map<int, list<string>>& t, string c)
     int i = gen_hash_index(c);
     for (auto entry: t) {
         if (entry.first == i) {
-            for (string s : entry.second)
-            {
-                if (s == c)
-                {
+            for (string s: entry.second) {
+                if (s == c) {
                     return true;
                 }
             }
@@ -161,8 +152,7 @@ bool search_code(const map<int, list<string>>& t, string c)
     return false;
 }
 
-void add_code(map<int, list<string>>& t, string c)
-{
+void add_code(map < int, list < string >> & t, string c) {
     // add_code() add a code
     // arguments: the hash table, and the code to add
     // returns: none
@@ -173,14 +163,12 @@ void add_code(map<int, list<string>>& t, string c)
     t[i].push_back(c);
 }
 
-void remove_code(map<int, list<string>>& t, string c)
-{
+void remove_code(map < int, list < string >> & t, string c) {
     // remove_code() remove a code
     // arguments: the hash table, and the code to remove
     // returns: none
 
-    if (!search_code(t, c))
-    {
+    if (!search_code(t, c)) {
         cout << c << " not in table.\n";
         return;
     }
@@ -189,8 +177,7 @@ void remove_code(map<int, list<string>>& t, string c)
     int i = gen_hash_index(c);
     // remove the code
     t[i].remove(c);
-    if (t[i].empty())
-    {
+    if (t[i].empty()) {
         t.erase(i);
     }
 }
