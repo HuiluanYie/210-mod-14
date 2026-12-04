@@ -10,10 +10,9 @@ int gen_hash_index(string);
 
 int main() {
     string s;
-    int sum = 0;
     int i;
 
-    map hash_table
+    map<int, list<string>> hash_table;
 
     // file input
     ifstream fin("lab-37-data.txt");
@@ -25,10 +24,18 @@ int main() {
 
     while (fin >> s)
     {
-        // summing and output
-        sum += gen_hash_index(s);
+        // put the data into the hash table
+        i = gen_hash_index(s);
+        hash_table[i].push_front(s);
     }
-    cout << sum;
+    fin.close();
+
+    // output the first 100 map entries
+    for (size_t i = 0; i < count; i++)
+    {
+        /* code */
+    }
+    
     
     return 0;
 }
