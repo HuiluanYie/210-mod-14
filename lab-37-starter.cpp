@@ -6,11 +6,9 @@ using namespace std;
 int sum_ascii(string);
 
 int main() {
-    string test = "ABC";
-    // 'A' = 65, 'B' = 66, 'C' = 67
-    // 198
-    cout sum_ascii();
-    
+    string test = "536B9DFC93AF";
+    // 53 + 51 + 54 + 66 + 57 + 68 + 70 + 67 + 57 + 51 + 65 + 70 = 729
+    cout << sum_ascii(test);
 
     return 0;
 }
