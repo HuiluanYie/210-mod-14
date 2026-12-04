@@ -92,10 +92,11 @@ int main() {
             break;
 
         case 6:
-            /* code */
+            cout << "Exiting program.";
             break;
         
         default:
+            cout << "Invalid choice.";
             break;
         }
     } while (choice != 6);
