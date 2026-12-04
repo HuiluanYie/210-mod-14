@@ -7,27 +7,24 @@ using namespace std;
 int sum_ascii(string);
 
 int main() {
-    string test = "536B9DFC93AF";
-    // 53 + 51 + 54 + 66 + 57 + 68 + 70 + 67 + 57 + 51 + 65 + 70 = 729
-    cout << sum_ascii(test);
+    string s;
+    int sum = 0;
 
     // file input
     ifstream fin("lab-37-data.txt");
-
     if (!fin)
     {
         cout << "Failed to open file.\n";
         return -1;
     }
 
-    while (condition)
+    while (fin >> s)
     {
-        /* code */
+        // summing and output
+        sum += sum_ascii(s);
     }
+    cout << sum;
     
-    
-
-
     return 0;
 }
 
