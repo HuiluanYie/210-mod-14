@@ -5,6 +5,8 @@
 #include <list>
 using namespace std;
 
+const int C = 100;
+
 // Function prototype
 int gen_hash_index(string);
 
@@ -31,9 +33,14 @@ int main() {
     fin.close();
 
     // output the first 100 map entries
-    for (size_t i = 0; i < count; i++)
+    for (auto entry : hash_table)
     {
-        /* code */
+        cout << entry.first;
+
+        for (string )
+        {
+            cout
+        }
     }
     
     
