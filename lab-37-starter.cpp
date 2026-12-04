@@ -10,7 +10,7 @@ const int C = 100;
 // Function prototype
 int gen_hash_index(string);
 void print(const map<int, list<string>>&);
-void search_code(const map<int, list<string>>&, string);
+bool search_code(const map<int, list<string>>&, string);
 
 int main() {
     string s;
@@ -56,7 +56,16 @@ int main() {
         case 2:
             cout << "Enter the code to search for: ";
             cin >> s;
-            search_code(hash_table, s);
+
+            if (search_code(hash_table, s))
+            {
+                cout << s << " was found.\n";
+            }
+            else 
+            {
+                cout << s << " not found.\n";
+            }
+            
             break;
 
         case 3:
