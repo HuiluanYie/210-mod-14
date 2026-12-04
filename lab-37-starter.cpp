@@ -9,11 +9,12 @@ const int C = 100;
 
 // Function prototype
 int gen_hash_index(string);
+void print(const map<int, list<string>>&);
 
 int main() {
     string s;
     int i;
-    int c = 0;
+    
     int choice;
 
     map < int, list < string >> hash_table;
@@ -32,69 +33,54 @@ int main() {
     }
     fin.close();
 
-    // menu
-    cout << "\n========== HASH TABLE MENU ==========\n";
-    cout << "1. Print the first 100 entries\n";
-    cout << "2. Search for a key\n";
-    cout << "3. Add a key\n";
-    cout << "4. Remove a key\n";
-    cout << "5. Modify a key\n";
-    cout << "6. Exit\n";
-    cout << "Choice --> ";
-    cin >> choice;
-
-    switch (choice)
+    do
     {
-    case 1:
-        // output the first 100 map entries
-        for (auto entry: hash_table) {
-            if (c >= C) {
-                break;
-            }
+        // menu
+        cout << "\n========== HASH TABLE MENU ==========\n";
+        cout << "1. Print the first 100 entries\n";
+        cout << "2. Search for a key\n";
+        cout << "3. Add a key\n";
+        cout << "4. Remove a key\n";
+        cout << "5. Modify a key\n";
+        cout << "6. Exit\n";
+        cout << "Choice --> ";
+        cin >> choice;
 
-            cout << entry.first << endl;
+        switch (choice)
+        {
+        case 1:
+            print(hash_table);
+            break;
 
-            for (string code: entry.second) {
-                cout << "\t" << code;
-            }
-            cout << endl;
+        case 2:
+            /* code */
+            break;
 
-            c++;
+        case 3:
+            /* code */
+            break;
+
+        case 4:
+            /* code */
+            break;
+
+        case 5:
+            /* code */
+            break;
+
+        case 6:
+            /* code */
+            break;
+        
+        default:
+            break;
         }
-        break;
-
-    case 2:
-        /* code */
-        break;
-
-    case 3:
-        /* code */
-        break;
-
-    case 4:
-        /* code */
-        break;
-
-    case 5:
-        /* code */
-        break;
-
-    case 6:
-        /* code */
-        break;
+    } while (choice != 6);
     
-    default:
-        break;
-    }
-
-
-
-
-
-
     return 0;
 }
 
+// function definition
 int gen_hash_index(string s) {
     // gen_hash_index() receives a single string and returns the sum of 
     //      that string's character's ASCII values as the hash index
@@ -105,4 +91,24 @@ int gen_hash_index(string s) {
         sum += (int) c;
     }
     return sum;
+}
+
+void print(const map<int, list<string>>& t)
+{
+    int c = 0;
+    // output the first 100 map entries
+    for (auto entry: t) {
+        if (c >= C) {
+            break;
+        }
+
+        cout << entry.first << endl;
+
+        for (string code: entry.second) {
+            cout << "\t" << code;
+        }
+        cout << endl;
+
+        c++;
+    }
 }
