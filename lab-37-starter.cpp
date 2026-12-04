@@ -11,6 +11,7 @@ const int C = 100;
 int gen_hash_index(string);
 void print(const map<int, list<string>>&);
 bool search_code(const map<int, list<string>>&, string);
+void add_code(const map<int, list<string>>&, string);
 
 int main() {
     string s;
@@ -69,7 +70,10 @@ int main() {
             break;
 
         case 3:
-            /* code */
+            cout << "Enter the code to add: ";
+            cin >> s;
+            
+            add_code(hash_table, s);
             break;
 
         case 4:
@@ -148,3 +152,12 @@ bool search_code(const map<int, list<string>>& t, string c)
     }
     return false;
 }
+
+void add_code(const map<int, list<string>>&, string)
+{
+
+}
+
+
+
+
