@@ -1,14 +1,19 @@
 // COMSC-210 | Lab 37 | Huiluan Yie
 #include <iostream>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
 // Function prototype
-int sum_ascii(string);
+int gen_hash_index(string);
 
 int main() {
     string s;
     int sum = 0;
+    int i;
+
+    map hash_table
 
     // file input
     ifstream fin("lab-37-data.txt");
@@ -21,27 +26,19 @@ int main() {
     while (fin >> s)
     {
         // summing and output
-        sum += sum_ascii(s);
+        sum += gen_hash_index(s);
     }
     cout << sum;
     
     return 0;
 }
 
-/* 
-These targets are present in the dataset and can be used for testing:
-536B9DFC93AF
-1DA9D64D02A0
-666D109AA22E
-E1D2665B21EA
-*/
-
-
-int sum_ascii(string s)
+int gen_hash_index(string s)
 {
-    // sum_ascii() receives a single string and returns the sum of that string's character's ASCII values
+    // gen_hash_index() receives a single string and returns the sum of 
+    //      that string's character's ASCII values as the hash index
     // arguments: the string
-    // returns: the sum
+    // returns: the hash index
     int sum = 0;
     for (char c : s)
     {
